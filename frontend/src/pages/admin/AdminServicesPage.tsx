@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { getErrorMessage } from '@/api/client'
 import { servicesApi } from '@/api/endpoints'
 import type { Service } from '@/api/types'
-import { ActiveBadge, Alert, Button, ConfirmDialog, EmptyState, ErrorState, Input, PageHeader, PageLoader, Pagination, Select, Table, useToast } from '@/components/ui'
+import { ActiveBadge, Alert, Button, ChipGroup, ConfirmDialog, EmptyState, ErrorState, ListSkeleton, PageHeader, Pagination, SearchField, Table, Toolbar, useToast } from '@/components/ui'
+import { categoryArt } from '@/lib/categoryArt'
 import { ServiceFormModal } from '@/features/services/ServiceFormModal'
 import { formatDuration, formatPrice } from '@/lib/format'
 import { useDebouncedValue } from '@/lib/useDebounce'
@@ -57,34 +58,34 @@ export function AdminServicesPage() {
     <>
       <PageHeader title="Services" description="Manage the service catalog, pricing and availability." actions={<Button onClick={() => openForm(null)}>New service</Button>} />
 
-      <div className="mb-4 flex flex-wrap gap-3">
-        <Input
-          aria-label="Search services"
+      <Toolbar>
+        <ChipGroup
+          label="Filter by availability"
+          value={active}
+          onChange={(v) => {
+            setActive(v)
+            setPage(1)
+          }}
+          options={[
+            { value: '' as const, label: 'All' },
+            { value: 'true' as const, label: 'Active' },
+            { value: 'false' as const, label: 'Inactive' },
+          ]}
+        />
+        <SearchField
+          label="Search services"
           placeholder="Search services…"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value)
             setPage(1)
           }}
-          wrapperClassName="w-full sm:w-72"
+          className="w-full lg:w-80"
         />
-        <Select
-          aria-label="Availability"
-          value={active}
-          onChange={(e) => {
-            setActive(e.target.value as typeof active)
-            setPage(1)
-          }}
-          wrapperClassName="w-44"
-        >
-          <option value="">All</option>
-          <option value="true">Active</option>
-          <option value="false">Inactive</option>
-        </Select>
-      </div>
+      </Toolbar>
 
       {query.isPending ? (
-        <PageLoader />
+        <ListSkeleton rows={4} />
       ) : query.isError ? (
         <ErrorState error={query.error} onRetry={() => query.refetch()} />
       ) : query.data.items.length === 0 ? (
@@ -98,27 +99,32 @@ export function AdminServicesPage() {
               {
                 header: 'Service',
                 cell: (s) => (
-                  <div>
-                    <p className="font-medium text-slate-900">{s.name}</p>
-                    <p className="text-xs text-slate-500">{s.category}</p>
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden className={`relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br font-serif text-2xl italic ${categoryArt(s.category)}`}>
+                      {s.category.charAt(0)}
+                    </span>
+                    <div>
+                      <p className="font-medium text-slate-900">{s.name}</p>
+                      <p className="text-xs text-slate-500">{s.category}</p>
+                    </div>
                   </div>
                 ),
               },
-              { header: 'Price', cell: (s) => formatPrice(s.price) },
-              { header: 'Duration', cell: (s) => formatDuration(s.duration_minutes) },
+              { header: 'Price', cell: (s) => <span className="font-display text-base font-semibold text-slate-900 tabular-nums">{formatPrice(s.price)}</span> },
+              { header: 'Duration', cell: (s) => <span className="text-slate-500">{formatDuration(s.duration_minutes)}</span> },
               { header: 'Status', cell: (s) => <ActiveBadge active={s.is_active} /> },
               {
                 header: 'Actions',
                 className: 'text-right',
                 cell: (s) => (
-                  <div className="flex justify-end gap-1">
+                  <div className="flex justify-end gap-1 opacity-70 transition-opacity duration-200 group-hover/row:opacity-100 focus-within:opacity-100">
                     <Button size="sm" variant="ghost" onClick={() => openForm(s)}>
                       Edit
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => toggle.mutate(s)} disabled={toggle.isPending && toggle.variables?.id === s.id}>
                       {s.is_active ? 'Deactivate' : 'Activate'}
                     </Button>
-                    <Button size="sm" variant="ghost" className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => setDeleting(s)}>
+                    <Button size="sm" variant="ghost" className="text-red-600! hover:bg-red-50 hover:text-red-700!" onClick={() => setDeleting(s)}>
                       Delete
                     </Button>
                   </div>

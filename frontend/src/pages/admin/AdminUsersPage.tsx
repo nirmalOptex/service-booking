@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { adminApi } from '@/api/endpoints'
-import { ActiveBadge, EmptyState, ErrorState, Input, PageHeader, PageLoader, Pagination, Select, Table } from '@/components/ui'
+import { ActiveBadge, Avatar, ChipGroup, EmptyState, ErrorState, ListSkeleton, PageHeader, Pagination, SearchField, Table, Toolbar } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { useDebouncedValue } from '@/lib/useDebounce'
 
@@ -19,34 +19,34 @@ export function AdminUsersPage() {
 
   return (
     <>
-      <PageHeader title="Users" description="All registered accounts." />
-      <div className="mb-4 flex flex-wrap gap-3">
-        <Input
-          aria-label="Search users"
+      <PageHeader title="Users" description={query.data ? `${query.data.total} registered account${query.data.total === 1 ? '' : 's'}.` : 'All registered accounts.'} />
+      <Toolbar>
+        <ChipGroup
+          label="Filter by role"
+          value={role}
+          onChange={(v) => {
+            setRole(v)
+            setPage(1)
+          }}
+          options={[
+            { value: '', label: 'Everyone' },
+            { value: 'CUSTOMER', label: 'Customers' },
+            { value: 'ADMIN', label: 'Admins' },
+          ]}
+        />
+        <SearchField
+          label="Search users"
           placeholder="Search by name or email…"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value)
             setPage(1)
           }}
-          wrapperClassName="w-full sm:w-72"
+          className="w-full lg:w-80"
         />
-        <Select
-          aria-label="Role"
-          value={role}
-          onChange={(e) => {
-            setRole(e.target.value)
-            setPage(1)
-          }}
-          wrapperClassName="w-40"
-        >
-          <option value="">All roles</option>
-          <option value="CUSTOMER">Customers</option>
-          <option value="ADMIN">Admins</option>
-        </Select>
-      </div>
+      </Toolbar>
       {query.isPending ? (
-        <PageLoader />
+        <ListSkeleton rows={4} />
       ) : query.isError ? (
         <ErrorState error={query.error} onRetry={() => query.refetch()} />
       ) : query.data.items.length === 0 ? (
@@ -57,11 +57,27 @@ export function AdminUsersPage() {
             rows={query.data.items}
             rowKey={(u) => u.id}
             columns={[
-              { header: 'Name', cell: (u) => <span className="font-medium text-slate-900">{u.full_name}</span> },
-              { header: 'Email', cell: (u) => u.email },
-              { header: 'Role', cell: (u) => (u.role === 'ADMIN' ? 'Admin' : 'Customer') },
+              {
+                header: 'Name',
+                cell: (u) => (
+                  <span className="flex items-center gap-3">
+                    <Avatar name={u.full_name} />
+                    <span className="font-medium text-slate-900">{u.full_name}</span>
+                  </span>
+                ),
+              },
+              { header: 'Email', cell: (u) => <span className="text-slate-500">{u.email}</span> },
+              {
+                header: 'Role',
+                cell: (u) =>
+                  u.role === 'ADMIN' ? (
+                    <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-volt">Admin</span>
+                  ) : (
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Customer</span>
+                  ),
+              },
               { header: 'Status', cell: (u) => <ActiveBadge active={u.is_active} /> },
-              { header: 'Joined', cell: (u) => formatDate(u.created_at) },
+              { header: 'Joined', cell: (u) => <span className="text-slate-500">{formatDate(u.created_at)}</span> },
             ]}
           />
           <Pagination page={query.data.page} pages={query.data.pages} total={query.data.total} onChange={setPage} />

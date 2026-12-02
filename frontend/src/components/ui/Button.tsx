@@ -6,8 +6,8 @@ type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
 type Size = 'sm' | 'md'
 
 const variants: Record<Variant, string> = {
-  primary: 'sweep bg-ink text-white hover:shadow-lg hover:shadow-volt/30 focus-visible:outline-ink',
-  secondary: 'bg-white text-slate-800 ring-1 ring-inset ring-slate-300 hover:ring-ink',
+  primary: 'sweep shadow-xs bg-ink text-white hover:shadow-lg hover:shadow-volt/30 focus-visible:outline-ink',
+  secondary: 'shadow-xs bg-white text-slate-800 ring-1 ring-inset ring-slate-300 hover:ring-ink',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600',
   ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
 }
@@ -27,7 +27,7 @@ export function Button({ variant = 'primary', size = 'md', loading, disabled, cl
   return (
     <button
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-full font-medium shadow-xs select-none',
+        'inline-flex items-center justify-center gap-2 rounded-full font-medium select-none',
         'transition-[background-color,color,box-shadow,transform] duration-300 ease-(--ease-out-expo) active:scale-[0.97]',
         'focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
