@@ -82,7 +82,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
     const inputId = id ?? generated
     return (
       <FieldWrapper id={inputId} label={label} error={error} hint={hint} className={wrapperClassName}>
-        <select ref={ref} id={inputId} aria-invalid={!!error} className={clsx(controlClass(error), 'pr-8', className)} {...props}>
+        <select ref={ref} id={inputId} aria-invalid={!!error} className={clsx(controlClass(error), 'select pr-10', className)} {...props}>
           {children}
         </select>
       </FieldWrapper>

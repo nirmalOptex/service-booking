@@ -215,6 +215,95 @@ h1, h2, h3, .font-display {
     }
   }
 
+  /* Select: custom chevron everywhere; in browsers with customizable <select>
+     (appearance: base-select) the open menu is fully styled and animated too. */
+  .select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2314261f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1rem;
+  }
+  @supports (appearance: base-select) {
+    .select,
+    .select::picker(select) {
+      appearance: base-select;
+    }
+    .select {
+      position: relative;
+      background-image: none;
+    }
+    .select::picker-icon {
+      content: '';
+      position: absolute;
+      top: calc(50% - 0.5rem);
+      right: 0.9rem;
+      width: 1rem;
+      height: 1rem;
+      background: currentColor;
+      color: var(--color-ink);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: rotate var(--duration-base) var(--ease-out-expo);
+    }
+    .select:open::picker-icon {
+      rotate: 180deg;
+    }
+    .select::picker(select) {
+      margin-top: 0.4rem;
+      padding: 0.35rem;
+      border: 1px solid var(--color-stone-200);
+      border-radius: 1rem;
+      background: var(--color-cream);
+      box-shadow: 0 18px 40px -16px rgb(20 38 31 / 0.35), 0 2px 6px rgb(20 38 31 / 0.06);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top;
+      transition:
+        opacity var(--duration-base) var(--ease-out-expo),
+        transform var(--duration-base) var(--ease-out-expo),
+        overlay var(--duration-base) allow-discrete,
+        display var(--duration-base) allow-discrete;
+    }
+    .select:open::picker(select) {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .select:open::picker(select) {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+      }
+    }
+    .select option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      font-size: 0.875rem;
+      color: var(--color-stone-700);
+      cursor: pointer;
+      transition: background-color var(--duration-fast), color var(--duration-fast);
+    }
+    .select option:hover,
+    .select option:focus-visible {
+      outline: none;
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+    .select option:checked {
+      background: var(--color-ink);
+      color: var(--color-cream);
+      font-weight: 500;
+    }
+    .select option::checkmark {
+      order: 1;
+      margin-left: auto;
+      color: var(--color-gold);
+    }
+  }
+
   /* Skeleton block. Fades in only after 300ms so fast loads never flash a placeholder. */
   .skeleton {
     border-radius: 0.5rem;
