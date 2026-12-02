@@ -1,7 +1,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { adminApi } from '@/api/endpoints'
-import { ActiveBadge, Avatar, ChipGroup, EmptyState, ErrorState, ListSkeleton, PageHeader, Pagination, SearchField, Table, Toolbar } from '@/components/ui'
+import { ActiveBadge, Avatar, ChipGroup, EmptyState, ErrorState, ListSkeleton, Pagination, SearchField, Table, Toolbar } from '@/components/ui'
+import { AdminHero } from '@/components/layout/AdminHero'
 import { formatDate } from '@/lib/format'
 import { useDebouncedValue } from '@/lib/useDebounce'
 
@@ -16,10 +17,22 @@ export function AdminUsersPage() {
     queryFn: () => adminApi.users({ q, role, page, size: 10 }),
     placeholderData: keepPreviousData,
   })
+  const customers = useQuery({ queryKey: ['admin-users', 'count', 'CUSTOMER'], queryFn: () => adminApi.users({ role: 'CUSTOMER', size: 1 }) })
+  const admins = useQuery({ queryKey: ['admin-users', 'count', 'ADMIN'], queryFn: () => adminApi.users({ role: 'ADMIN', size: 1 }) })
+  const total = customers.data && admins.data ? customers.data.total + admins.data.total : undefined
 
   return (
     <>
-      <PageHeader title="Users" description={query.data ? `${query.data.total} registered account${query.data.total === 1 ? '' : 's'}.` : 'All registered accounts.'} />
+      <AdminHero
+        title="People"
+        accent="& access."
+        description="Every registered account, its role and whether it can sign in."
+        stats={[
+          { label: 'Accounts', value: total },
+          { label: 'Customers', value: customers.data?.total },
+          { label: 'Admins', value: admins.data?.total },
+        ]}
+      />
       <Toolbar>
         <ChipGroup
           label="Filter by role"

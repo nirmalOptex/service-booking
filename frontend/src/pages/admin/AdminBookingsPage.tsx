@@ -3,8 +3,9 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { adminApi } from '@/api/endpoints'
 import { BOOKING_STATUSES, type BookingStatus } from '@/api/types'
-import { Avatar, Button, ChipGroup, EmptyState, ErrorState, Input, ListSkeleton, PageHeader, Pagination, Select, StatusBadge, Table, Toolbar } from '@/components/ui'
+import { Avatar, Button, ChipGroup, EmptyState, ErrorState, Input, ListSkeleton, Pagination, Select, StatusBadge, Table, Toolbar } from '@/components/ui'
 import { categoryArt } from '@/lib/categoryArt'
+import { AdminHero } from '@/components/layout/AdminHero'
 import { AdminBookingModal } from '@/features/bookings/AdminBookingModal'
 import { formatDate, formatPrice, formatTime, STATUS_LABELS } from '@/lib/format'
 
@@ -43,7 +44,16 @@ export function AdminBookingsPage() {
 
   return (
     <>
-      <PageHeader title="Bookings" description="Review customer bookings and move them through their lifecycle." />
+      <AdminHero
+        title="Bookings"
+        accent="in motion."
+        description="Review customer bookings and move them through their lifecycle."
+        stats={[
+          { label: 'Total bookings', value: stats.data?.total },
+          { label: 'Upcoming', value: stats.data?.upcoming },
+          { label: 'Revenue (completed)', value: stats.data && Number(stats.data.revenue_completed), format: formatPrice },
+        ]}
+      />
 
       <div className="mb-4">
         <ChipGroup

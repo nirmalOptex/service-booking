@@ -3,8 +3,9 @@ import { useState } from 'react'
 import { getErrorMessage } from '@/api/client'
 import { servicesApi } from '@/api/endpoints'
 import type { Service } from '@/api/types'
-import { ActiveBadge, Alert, Button, ChipGroup, ConfirmDialog, EmptyState, ErrorState, ListSkeleton, PageHeader, Pagination, SearchField, Table, Toolbar, useToast } from '@/components/ui'
+import { ActiveBadge, Alert, Button, ChipGroup, ConfirmDialog, EmptyState, ErrorState, ListSkeleton, Pagination, SearchField, Table, Toolbar, useToast } from '@/components/ui'
 import { categoryArt } from '@/lib/categoryArt'
+import { AdminHero } from '@/components/layout/AdminHero'
 import { ServiceFormModal } from '@/features/services/ServiceFormModal'
 import { formatDuration, formatPrice } from '@/lib/format'
 import { useDebouncedValue } from '@/lib/useDebounce'
@@ -27,6 +28,9 @@ export function AdminServicesPage() {
     placeholderData: keepPreviousData,
   })
   const categories = useQuery({ queryKey: ['service-categories', 'admin'], queryFn: servicesApi.categories })
+  // size=1 queries: only the totals are needed for the header figures.
+  const allCount = useQuery({ queryKey: ['services', 'admin', 'count-all'], queryFn: () => servicesApi.list({ size: 1 }) })
+  const activeCount = useQuery({ queryKey: ['services', 'admin', 'count-active'], queryFn: () => servicesApi.list({ is_active: true, size: 1 }) })
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['services'] })
 
@@ -56,7 +60,21 @@ export function AdminServicesPage() {
 
   return (
     <>
-      <PageHeader title="Services" description="Manage the service catalog, pricing and availability." actions={<Button onClick={() => openForm(null)}>New service</Button>} />
+      <AdminHero
+        title="Service"
+        accent="catalog."
+        description="Manage the service catalog, pricing and availability."
+        actions={
+          <Button variant="accent" onClick={() => openForm(null)}>
+            New service
+          </Button>
+        }
+        stats={[
+          { label: 'Services', value: allCount.data?.total },
+          { label: 'Active', value: activeCount.data?.total },
+          { label: 'Categories', value: categories.data?.length },
+        ]}
+      />
 
       <Toolbar>
         <ChipGroup
