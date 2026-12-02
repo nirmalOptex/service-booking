@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { adminApi } from '@/api/endpoints'
 import { BOOKING_STATUSES, type BookingStatus } from '@/api/types'
-import { Avatar, Button, ChipGroup, EmptyState, ErrorState, Input, ListSkeleton, Pagination, Select, StatusBadge, Table, Toolbar } from '@/components/ui'
+import { Avatar, Button, ChipGroup, DatePicker, EmptyState, ErrorState, ListSkeleton, Pagination, Select, StatusBadge, Table, Toolbar } from '@/components/ui'
 import { categoryArt } from '@/lib/categoryArt'
 import { AdminHero } from '@/components/layout/AdminHero'
 import { AdminBookingModal } from '@/features/bookings/AdminBookingModal'
@@ -69,12 +69,13 @@ export function AdminBookingsPage() {
 
       <Toolbar className="lg:items-end">
         <div className="grid flex-1 gap-3 sm:grid-cols-3">
-          <Input label="From" type="date" value={filters.date_from} onChange={(e) => update({ date_from: e.target.value })} />
-          <Input
+          <DatePicker label="From" value={filters.date_from} max={filters.date_to || undefined} onChange={(v) => update({ date_from: v })} placeholder="Any date" />
+          <DatePicker
             label="To"
-            type="date"
             value={filters.date_to}
-            onChange={(e) => update({ date_to: e.target.value })}
+            min={filters.date_from || undefined}
+            onChange={(v) => update({ date_to: v })}
+            placeholder="Any date"
             error={invalidRange ? '“To” must be after “From”.' : undefined}
           />
           <Select label="Sort" value={filters.sort} onChange={(e) => update({ sort: e.target.value })}>

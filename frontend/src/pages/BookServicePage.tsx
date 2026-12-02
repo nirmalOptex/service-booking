@@ -1,20 +1,23 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
 import { z } from 'zod'
 import { bookingsApi, servicesApi } from '@/api/endpoints'
-import { Alert, Button, Card, ErrorState, Input, PageHeader, PageLoader, Textarea, useToast } from '@/components/ui'
+import { Alert, Button, Card, DatePicker, ErrorState, Input, PageHeader, PageLoader, Select, Textarea, useToast } from '@/components/ui'
 import { applyServerErrors } from '@/lib/forms'
 import { formatDuration, formatPrice, toLocalInputValue } from '@/lib/format'
 
 const MAX_DAYS_AHEAD = 90
+// Half-hour slots across the whole day; the backend has no opening-hours rule.
+const TIMES = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`)
 
 const schema = z.object({
   scheduled_at: z
     .string()
     .min(1, 'Choose a date and time.')
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'Choose a time as well.')
     .refine((v) => new Date(v) > new Date(), 'Choose a time in the future.')
     .refine(
       (v) => new Date(v).getTime() <= Date.now() + MAX_DAYS_AHEAD * 86_400_000,
@@ -41,14 +44,14 @@ export function BookServicePage() {
   }))
   const service = useQuery({ queryKey: ['service', id], queryFn: () => servicesApi.get(id) })
 
-  const { register, handleSubmit, setError, formState } = useForm<FormValues>({ resolver: zodResolver(schema) })
+  const { register, control, handleSubmit, setError, formState } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { scheduled_at: '' } })
   const { errors } = formState
 
   const mutation = useMutation({
     mutationFn: (values: FormValues) =>
       bookingsApi.create({
         service_id: id,
-        // datetime-local is local time; send an absolute ISO timestamp.
+        // The picker yields local wall time; send an absolute ISO timestamp.
         scheduled_at: new Date(values.scheduled_at).toISOString(),
         contact_phone: values.contact_phone,
         address: values.address,
@@ -90,13 +93,38 @@ export function BookServicePage() {
             noValidate
           >
             {formError && <Alert>{formError}</Alert>}
-            <Input
-              label="Date & time"
-              type="datetime-local"
-              min={minDate}
-              max={maxDate}
-              {...register('scheduled_at')}
-              error={errors.scheduled_at?.message}
+            <Controller
+              name="scheduled_at"
+              control={control}
+              render={({ field }) => {
+                const [date = '', time = ''] = field.value ? field.value.split('T') : []
+                const [minDay, minTime] = minDate.split('T')
+                const [maxDay, maxTime] = maxDate.split('T')
+                const timeOff = (d: string, t: string) => (d === minDay && t < minTime) || (d === maxDay && t > maxTime)
+                const set = (d: string, t: string) => field.onChange(d ? `${d}T${t}` : '')
+                return (
+                  <div className="grid gap-3 sm:grid-cols-[1fr_10rem]">
+                    <DatePicker
+                      label="Date"
+                      value={date}
+                      min={minDay}
+                      max={maxDay}
+                      onChange={(d) => set(d, time && !timeOff(d, time) ? time : '')}
+                      error={errors.scheduled_at?.message}
+                    />
+                    <Select label="Time" value={time} disabled={!date} onChange={(e) => set(date, e.target.value)} onBlur={field.onBlur}>
+                      <option value="" disabled>
+                        {date ? 'Pick a time' : 'Date first'}
+                      </option>
+                      {TIMES.map((t) => (
+                        <option key={t} value={t} disabled={timeOff(date, t)}>
+                          {t}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                )
+              }}
             />
             <Input label="Contact phone" type="tel" autoComplete="tel" placeholder="+977 98XXXXXXXX" {...register('contact_phone')} error={errors.contact_phone?.message} />
             <Input label="Service address" autoComplete="street-address" {...register('address')} error={errors.address?.message} />
