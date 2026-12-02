@@ -2,9 +2,9 @@ import clsx from 'clsx'
 import type { CSSProperties, ReactNode } from 'react'
 
 const tones = {
-  default: 'border border-slate-200/80 bg-white text-slate-900',
+  default: 'border border-stone-200/80 bg-white text-ink',
   ink: 'bg-ink text-white',
-  volt: 'bg-volt text-ink',
+  gold: 'bg-gold text-ink',
 }
 
 export function StatCard({
@@ -22,10 +22,10 @@ export function StatCard({
 }) {
   return (
     <div className={clsx('lift flex min-h-36 flex-col justify-between rounded-3xl p-6 shadow-xs', tones[tone])} style={style}>
-      <p className={clsx('text-sm font-medium', tone === 'default' ? 'text-slate-500' : 'opacity-70')}>{label}</p>
+      <p className={clsx('text-sm font-medium', tone === 'default' ? 'text-stone-500' : 'opacity-70')}>{label}</p>
       <div>
         <p className="mt-4 font-display text-5xl font-semibold tracking-[-0.04em]">{value}</p>
-        {hint && <p className={clsx('mt-1 text-xs', tone === 'default' ? 'text-slate-400' : 'opacity-60')}>{hint}</p>}
+        {hint && <p className={clsx('mt-1 text-xs', tone === 'default' ? 'text-stone-400' : 'opacity-60')}>{hint}</p>}
       </div>
     </div>
   )

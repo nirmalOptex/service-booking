@@ -54,15 +54,15 @@ export function AdminBookingModal({ bookingId, onClose }: { bookingId: number | 
         <div className="space-y-6 text-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-base font-semibold text-slate-900">{b.service.name}</p>
-              <p className="text-slate-500">
+              <p className="text-base font-semibold text-ink">{b.service.name}</p>
+              <p className="text-stone-500">
                 {formatDateTime(b.scheduled_at)} · {formatDuration(b.service.duration_minutes)}
               </p>
             </div>
             <StatusBadge status={b.status} />
           </div>
 
-          <dl className="grid gap-4 rounded-lg bg-slate-50 p-4 sm:grid-cols-2">
+          <dl className="grid gap-4 rounded-lg bg-stone-50 p-4 sm:grid-cols-2">
             <Detail label="Customer" value={`${b.user.full_name} (${b.user.email})`} />
             <Detail label="Phone" value={b.contact_phone} />
             <Detail label="Address" value={b.address} />
@@ -72,9 +72,9 @@ export function AdminBookingModal({ bookingId, onClose }: { bookingId: number | 
           </dl>
 
           <section>
-            <h3 className="mb-2 font-semibold text-slate-900">Update status</h3>
+            <h3 className="mb-2 font-semibold text-ink">Update status</h3>
             {b.allowed_transitions.length === 0 ? (
-              <p className="text-slate-500">This booking is {STATUS_LABELS[b.status].toLowerCase()} and can no longer be changed.</p>
+              <p className="text-stone-500">This booking is {STATUS_LABELS[b.status].toLowerCase()} and can no longer be changed.</p>
             ) : (
               <div className="space-y-3">
                 <Input placeholder="Optional note (visible in history)" value={note} maxLength={255} onChange={(e) => setNote(e.target.value)} />
@@ -98,8 +98,8 @@ export function AdminBookingModal({ bookingId, onClose }: { bookingId: number | 
           </section>
 
           <section>
-            <h3 className="mb-2 font-semibold text-slate-900">History</h3>
-            <ol className="space-y-3 border-l border-slate-200 pl-4">
+            <h3 className="mb-2 font-semibold text-ink">History</h3>
+            <ol className="space-y-3 border-l border-stone-200 pl-4">
               {b.status_history.map((h) => (
                 <li key={h.id} className="relative">
                   <span className="absolute -left-[21px] top-1.5 size-2.5 rounded-full bg-brand-500 ring-4 ring-white" />
@@ -111,10 +111,10 @@ export function AdminBookingModal({ bookingId, onClose }: { bookingId: number | 
                     )}
                     <StatusBadge status={h.to_status} />
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-stone-500">
                     {formatDateTime(h.created_at)} · by {h.changed_by?.full_name ?? 'system'}
                   </p>
-                  {h.note && <p className="mt-0.5 text-slate-600">{h.note}</p>}
+                  {h.note && <p className="mt-0.5 text-stone-600">{h.note}</p>}
                 </li>
               ))}
             </ol>
@@ -128,8 +128,8 @@ export function AdminBookingModal({ bookingId, onClose }: { bookingId: number | 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="mt-0.5 break-words text-slate-900">{value}</dd>
+      <dt className="text-xs uppercase tracking-wide text-stone-500">{label}</dt>
+      <dd className="mt-0.5 break-words text-ink">{value}</dd>
     </div>
   )
 }

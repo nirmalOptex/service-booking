@@ -101,15 +101,15 @@ export function AdminBookingsPage() {
             rowKey={(b) => b.id}
             onRowClick={(b) => setSelected(b.id)}
             columns={[
-              { header: '#', cell: (b) => <span className="font-mono text-xs text-slate-400">#{b.id}</span> },
+              { header: '#', cell: (b) => <span className="font-mono text-xs text-stone-400">#{b.id}</span> },
               {
                 header: 'Customer',
                 cell: (b) => (
                   <div className="flex items-center gap-3">
                     <Avatar name={b.user.full_name} />
                     <div>
-                      <p className="font-medium text-slate-900">{b.user.full_name}</p>
-                      <p className="text-xs text-slate-500">{b.user.email}</p>
+                      <p className="font-medium text-ink">{b.user.full_name}</p>
+                      <p className="text-xs text-stone-500">{b.user.email}</p>
                     </div>
                   </div>
                 ),
@@ -127,12 +127,12 @@ export function AdminBookingsPage() {
                 header: 'Scheduled',
                 cell: (b) => (
                   <div>
-                    <p className="text-slate-900">{formatDate(b.scheduled_at)}</p>
-                    <p className="text-xs text-slate-500">{formatTime(b.scheduled_at)}</p>
+                    <p className="text-ink">{formatDate(b.scheduled_at)}</p>
+                    <p className="text-xs text-stone-500">{formatTime(b.scheduled_at)}</p>
                   </div>
                 ),
               },
-              { header: 'Price', cell: (b) => <span className="font-display text-base font-semibold text-slate-900 tabular-nums">{formatPrice(b.price_snapshot)}</span> },
+              { header: 'Price', cell: (b) => <span className="font-display text-base font-semibold text-ink tabular-nums">{formatPrice(b.price_snapshot)}</span> },
               { header: 'Status', cell: (b) => <StatusBadge status={b.status} /> },
               {
                 header: '',
@@ -140,10 +140,10 @@ export function AdminBookingsPage() {
                 cell: (b) => (
                   <button
                     onClick={() => setSelected(b.id)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ink py-1.5 pr-2 pl-3.5 text-xs font-medium text-white transition-colors duration-300 group-hover/row:bg-volt group-hover/row:text-ink"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink py-1.5 pr-2 pl-3.5 text-xs font-medium text-white transition-colors duration-300 group-hover/row:bg-gold group-hover/row:text-ink"
                   >
                     Manage
-                    <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-300 ease-(--ease-out-expo) group-hover/row:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+                    <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-300 ease-(--ease-out-expo) group-hover/row:transtone-x-0.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
                       <path d="M3 8h10M9 4l4 4-4 4" />
                     </svg>
                   </button>

@@ -10,7 +10,7 @@ interface Props {
 export function Pagination({ page, pages, total, onChange }: Props) {
   if (pages <= 1) return null
   return (
-    <nav className="mt-4 flex items-center justify-between gap-4 text-sm text-slate-600" aria-label="Pagination">
+    <nav className="mt-4 flex items-center justify-between gap-4 text-sm text-stone-600" aria-label="Pagination">
       <span>
         Page <strong>{page}</strong> of <strong>{pages}</strong> · {total} results
       </span>

@@ -5,15 +5,20 @@
   --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
-  /* Ink and volt: near-black surfaces, one electric accent, warm paper background. */
-  --color-ink: #111111;
-  --color-paper: #f4f2ec;
-  --color-volt: #d4ff3a;
-  --color-brand-50: #f1fccb;
-  --color-brand-100: #e2f89a;
-  --color-brand-500: #6b8f00;
-  --color-brand-600: #111111;
-  --color-brand-700: #000000;
+  /* Forest and cream: deep green surfaces, one warm gold accent, earthy supporting tints. */
+  --color-ink: #14261f;
+  --color-paper: #f3efe6;
+  --color-cream: #fbf8f1;
+  --color-gold: #e9b44c;
+  --color-sage: #7fa287;
+  --color-moss: #2f5a47;
+  --color-sand: #e3d5b8;
+  --color-clay: #c07a4f;
+  --color-brand-50: #f7ecd3;
+  --color-brand-100: #efdcae;
+  --color-brand-500: #2f5a47;
+  --color-brand-600: #14261f;
+  --color-brand-700: #0b1712;
 
   /* Motion tokens: one curve, three durations. Expo-out settles softly instead of stopping. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -70,7 +75,7 @@ html {
 }
 
 body {
-  @apply bg-paper text-slate-900 antialiased;
+  @apply bg-paper text-ink antialiased;
   font-feature-settings: 'cv11', 'ss01'; /* Inter: open digits, single-storey a off */
 }
 
@@ -85,7 +90,7 @@ h1, h2, h3, .font-display {
 }
 
 ::selection {
-  @apply bg-volt text-ink;
+  @apply bg-gold text-ink;
 }
 
 @layer components {
@@ -106,7 +111,7 @@ h1, h2, h3, .font-display {
     .lift:hover {
       transform: translateY(-3px);
       box-shadow: 0 14px 32px -12px rgb(15 23 42 / 0.18), 0 2px 6px rgb(15 23 42 / 0.05);
-      border-color: var(--color-slate-300);
+      border-color: var(--color-stone-300);
     }
   }
   .lift:active {
@@ -176,7 +181,7 @@ h1, h2, h3, .font-display {
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgb(212 255 58 / 0.22), transparent 60%);
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgb(233 180 76 / 0.2), transparent 60%);
     transition: opacity var(--duration-base) var(--ease-out-expo);
   }
   @media (hover: hover) {
@@ -185,7 +190,7 @@ h1, h2, h3, .font-display {
     }
   }
 
-  /* Primary button fill: volt wipes up from below, the label flips to ink. */
+  /* Primary button fill: gold wipes up from below, the label flips to ink. */
   .sweep {
     position: relative;
     isolation: isolate;
@@ -196,7 +201,7 @@ h1, h2, h3, .font-display {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--color-volt);
+    background: var(--color-gold);
     border-radius: inherit;
     transform: translateY(101%);
     transition: transform 420ms var(--ease-out-expo);
@@ -213,7 +218,7 @@ h1, h2, h3, .font-display {
   /* Skeleton block. Fades in only after 300ms so fast loads never flash a placeholder. */
   .skeleton {
     border-radius: 0.5rem;
-    background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 37%, var(--color-slate-100) 63%);
+    background: linear-gradient(90deg, var(--color-stone-100) 25%, var(--color-stone-200) 37%, var(--color-stone-100) 63%);
     background-size: 400% 100%;
     animation:
       fade-in var(--duration-base) var(--ease-out-expo) 300ms both,

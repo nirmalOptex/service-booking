@@ -58,8 +58,8 @@ export function LoginPage() {
           Sign in
         </Button>
       </form>
-      <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-4 text-xs text-slate-500">
-        <p className="font-medium text-slate-600">Demo accounts</p>
+      <div className="mt-6 rounded-2xl border border-stone-200/80 bg-white p-4 text-xs text-stone-500">
+        <p className="font-medium text-stone-600">Demo accounts</p>
         <p>Admin: admin@example.com / Admin@12345</p>
         <p>Customer: customer@example.com / Customer@12345</p>
       </div>

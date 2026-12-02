@@ -27,8 +27,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             className={clsx(
-              'pointer-events-auto animate-toast-in rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-slate-900/20',
-              t.tone === 'success' ? 'bg-slate-900' : 'bg-red-600',
+              'pointer-events-auto animate-toast-in rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-stone-900/20',
+              t.tone === 'success' ? 'bg-stone-900' : 'bg-red-600',
             )}
           >
             {t.message}

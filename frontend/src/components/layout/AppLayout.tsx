@@ -53,7 +53,7 @@ export function AppLayout() {
   const navClass = ({ isActive }: { isActive: boolean }) =>
     clsx(
       'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ease-(--ease-out-expo)',
-      isActive ? 'bg-ink text-white' : 'text-slate-600 hover:bg-ink/5 hover:text-ink',
+      isActive ? 'bg-ink text-white' : 'text-stone-600 hover:bg-ink/5 hover:text-ink',
     )
 
   return (
@@ -61,16 +61,16 @@ export function AppLayout() {
       <header
         className={clsx(
           'sticky top-0 z-30 border-b bg-paper/80 backdrop-blur-md transition-[border-color,box-shadow] duration-300',
-          scrolled ? 'border-slate-200 shadow-[0_6px_24px_-16px_rgb(15_23_42/0.25)]' : 'border-transparent',
+          scrolled ? 'border-stone-200 shadow-[0_6px_24px_-16px_rgb(15_23_42/0.25)]' : 'border-transparent',
         )}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-          <Link to="/" className="group flex items-center gap-2 font-semibold tracking-tight text-slate-900">
-            <span className="relative flex size-9 items-center justify-center rounded-full bg-ink font-serif text-xl text-volt italic transition-transform duration-500 ease-(--ease-out-expo) group-hover:rotate-[-14deg]">
+          <Link to="/" className="group flex items-center gap-2 font-semibold tracking-tight text-ink">
+            <span className="relative flex size-9 items-center justify-center rounded-full bg-ink font-serif text-xl text-gold italic transition-transform duration-500 ease-(--ease-out-expo) group-hover:rotate-[-14deg]">
               S
             </span>
             <span className="font-display text-lg tracking-[-0.03em]">ServiceHub</span>
-            {user?.role === 'ADMIN' && <span className="rounded-full bg-volt px-2 py-0.5 text-[10px] font-semibold text-ink uppercase">Admin</span>}
+            {user?.role === 'ADMIN' && <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-semibold text-ink uppercase">Admin</span>}
           </Link>
 
           <nav className="hidden flex-1 items-center gap-1 md:flex">
@@ -84,14 +84,14 @@ export function AppLayout() {
           <div className="ml-auto hidden items-center gap-3 md:flex">
             {user ? (
               <>
-                <span className="text-sm text-slate-600">{user.full_name}</span>
+                <span className="text-sm text-stone-600">{user.full_name}</span>
                 <Button variant="secondary" size="sm" onClick={handleLogout}>
                   Sign out
                 </Button>
               </>
             ) : (
               <>
-                <Link to="/login" className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
+                <Link to="/login" className="text-sm font-medium text-stone-600 transition-colors hover:text-ink">
                   Sign in
                 </Link>
                 <Link to="/register">
@@ -102,7 +102,7 @@ export function AppLayout() {
           </div>
 
           <button
-            className="ml-auto rounded-md p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+            className="ml-auto rounded-md p-2 text-stone-600 hover:bg-stone-100 md:hidden"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
@@ -126,7 +126,7 @@ export function AppLayout() {
         >
           <div className="overflow-hidden">
             <nav
-              className="flex flex-col gap-1 border-t border-slate-200 px-4 py-3"
+              className="flex flex-col gap-1 border-t border-stone-200 px-4 py-3"
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest('a, button')) {
                   setMenuOpen(false)
@@ -140,7 +140,7 @@ export function AppLayout() {
                 </NavLink>
               ))}
               {user ? (
-                <button onClick={handleLogout} className="rounded-full px-4 py-2 text-left text-sm font-medium text-slate-600 hover:bg-ink/5">
+                <button onClick={handleLogout} className="rounded-full px-4 py-2 text-left text-sm font-medium text-stone-600 hover:bg-ink/5">
                   Sign out ({user.email})
                 </button>
               ) : (

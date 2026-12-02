@@ -6,11 +6,11 @@ type Variant = 'primary' | 'accent' | 'secondary' | 'danger' | 'ghost'
 type Size = 'sm' | 'md'
 
 const variants: Record<Variant, string> = {
-  primary: 'sweep shadow-xs bg-ink text-white hover:shadow-lg hover:shadow-volt/30 focus-visible:outline-ink',
-  accent: 'bg-volt text-ink hover:bg-white hover:shadow-lg hover:shadow-volt/30 focus-visible:outline-volt',
-  secondary: 'shadow-xs bg-white text-slate-800 ring-1 ring-inset ring-slate-300 hover:ring-ink',
+  primary: 'sweep shadow-xs bg-ink text-white hover:shadow-lg hover:shadow-gold/30 focus-visible:outline-ink',
+  accent: 'bg-gold text-ink hover:bg-white hover:shadow-lg hover:shadow-gold/30 focus-visible:outline-gold',
+  secondary: 'shadow-xs bg-white text-stone-800 ring-1 ring-inset ring-stone-300 hover:ring-ink',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+  ghost: 'text-stone-600 hover:bg-stone-100 hover:text-ink',
 }
 
 const sizes: Record<Size, string> = {

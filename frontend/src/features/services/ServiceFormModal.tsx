@@ -84,8 +84,8 @@ export function ServiceFormModal({ open, service, categories, onClose }: Props) 
           <Input label="Duration (minutes)" type="number" min={1} {...register('duration_minutes')} error={errors.duration_minutes?.message} />
         </div>
         <Textarea label="Description" rows={4} {...register('description')} error={errors.description?.message} />
-        <label className="flex items-center gap-2 text-sm text-slate-700">
-          <input type="checkbox" className="size-4 rounded border-slate-300" {...register('is_active')} />
+        <label className="flex items-center gap-2 text-sm text-stone-700">
+          <input type="checkbox" className="size-4 rounded border-stone-300" {...register('is_active')} />
           Available for booking
         </label>
       </form>

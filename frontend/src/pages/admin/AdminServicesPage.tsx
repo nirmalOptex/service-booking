@@ -122,14 +122,14 @@ export function AdminServicesPage() {
                       {s.category.charAt(0)}
                     </span>
                     <div>
-                      <p className="font-medium text-slate-900">{s.name}</p>
-                      <p className="text-xs text-slate-500">{s.category}</p>
+                      <p className="font-medium text-ink">{s.name}</p>
+                      <p className="text-xs text-stone-500">{s.category}</p>
                     </div>
                   </div>
                 ),
               },
-              { header: 'Price', cell: (s) => <span className="font-display text-base font-semibold text-slate-900 tabular-nums">{formatPrice(s.price)}</span> },
-              { header: 'Duration', cell: (s) => <span className="text-slate-500">{formatDuration(s.duration_minutes)}</span> },
+              { header: 'Price', cell: (s) => <span className="font-display text-base font-semibold text-ink tabular-nums">{formatPrice(s.price)}</span> },
+              { header: 'Duration', cell: (s) => <span className="text-stone-500">{formatDuration(s.duration_minutes)}</span> },
               { header: 'Status', cell: (s) => <ActiveBadge active={s.is_active} /> },
               {
                 header: 'Actions',

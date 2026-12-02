@@ -8,11 +8,11 @@ import { AdminHero } from '@/components/layout/AdminHero'
 import { formatDateTime, formatPrice, STATUS_LABELS } from '@/lib/format'
 
 const TILE: Record<BookingStatus, string> = {
-  PENDING: 'bg-amber-100',
-  CONFIRMED: 'bg-sky-100',
-  IN_PROGRESS: 'bg-violet-200',
-  COMPLETED: 'bg-volt',
-  CANCELLED: 'bg-slate-200',
+  PENDING: 'bg-gold/25',
+  CONFIRMED: 'bg-sage/30',
+  IN_PROGRESS: 'bg-clay/20',
+  COMPLETED: 'bg-sand',
+  CANCELLED: 'bg-stone-200/70',
 }
 
 export function AdminDashboardPage() {
@@ -44,7 +44,7 @@ export function AdminDashboardPage() {
       />
 
       <Card className="rounded-3xl p-6">
-        <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900">Bookings by status</h2>
+        <h2 className="mb-4 text-lg font-semibold tracking-tight text-ink">Bookings by status</h2>
         <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-5">
           {BOOKING_STATUSES.map((status, i) => (
             <Link
@@ -54,7 +54,7 @@ export function AdminDashboardPage() {
               className={`lift rounded-2xl p-4 ${TILE[status]}`}
             >
               <StatusBadge status={status} />
-              <p className="mt-6 font-display text-4xl font-semibold tracking-tight text-slate-900 tabular-nums">{s.by_status[status]}</p>
+              <p className="mt-6 font-display text-4xl font-semibold tracking-tight text-ink tabular-nums">{s.by_status[status]}</p>
               <span className="sr-only">{STATUS_LABELS[status]} bookings</span>
             </Link>
           ))}
@@ -63,7 +63,7 @@ export function AdminDashboardPage() {
 
       <section className="mt-6">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Recent bookings</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-ink">Recent bookings</h2>
           <Link to="/admin/bookings" className="text-sm font-medium text-brand-600 hover:underline">
             Manage bookings
           </Link>
@@ -85,7 +85,7 @@ export function AdminDashboardPage() {
                 cell: (b) => (
                   <span className="flex items-center gap-3">
                     <Avatar name={b.user.full_name} />
-                    <span className="font-medium text-slate-900">{b.user.full_name}</span>
+                    <span className="font-medium text-ink">{b.user.full_name}</span>
                   </span>
                 ),
               },

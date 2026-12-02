@@ -17,8 +17,8 @@ export function ServiceDetailPage() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <Link to="/services" className="group inline-flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-ink">
-        <span className="transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-x-1">←</span> All services
+      <Link to="/services" className="group inline-flex items-center gap-1 text-sm text-stone-500 transition-colors hover:text-ink">
+        <span className="transition-transform duration-300 ease-(--ease-out-expo) group-hover:-transtone-x-1">←</span> All services
       </Link>
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <div className={`relative min-h-64 overflow-hidden rounded-[2rem] bg-gradient-to-br lg:min-h-[28rem] ${categoryArt(service.category)}`}>
@@ -29,17 +29,17 @@ export function ServiceDetailPage() {
         </div>
 
         <Card className="flex flex-col rounded-[2rem] p-6 sm:p-8">
-          <h1 className="text-4xl leading-none font-semibold tracking-[-0.04em] text-slate-900 sm:text-5xl">
+          <h1 className="text-4xl leading-none font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
             <SplitText text={service.name} />
           </h1>
-          <p className="mt-5 flex-1 whitespace-pre-line text-slate-600">{service.description || 'No description provided.'}</p>
+          <p className="mt-5 flex-1 whitespace-pre-line text-stone-600">{service.description || 'No description provided.'}</p>
 
           <dl className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-ink p-4 text-white">
               <dt className="text-xs text-white/60">Price</dt>
               <dd className="mt-1 font-display text-3xl font-semibold tracking-tight tabular-nums">{formatPrice(service.price)}</dd>
             </div>
-            <div className="rounded-2xl bg-volt p-4 text-ink">
+            <div className="rounded-2xl bg-gold p-4 text-ink">
               <dt className="text-xs text-ink/60">Duration</dt>
               <dd className="mt-1 font-display text-3xl font-semibold tracking-tight">{formatDuration(service.duration_minutes)}</dd>
             </div>
@@ -47,7 +47,7 @@ export function ServiceDetailPage() {
 
           <div className="mt-6">
             {!service.is_active ? (
-              <p className="text-sm text-slate-500">This service is currently unavailable.</p>
+              <p className="text-sm text-stone-500">This service is currently unavailable.</p>
             ) : user?.role === 'ADMIN' ? (
               <Link to="/admin/services">
                 <Button variant="secondary">Manage in admin</Button>

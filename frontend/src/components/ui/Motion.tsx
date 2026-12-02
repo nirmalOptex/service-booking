@@ -46,9 +46,9 @@ export function CountUp({ value, format = String, duration = 1100 }: { value: nu
 export function MeshPanel({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <div className={clsx('mesh grain', className)}>
-      <span aria-hidden className="mesh-blob -top-40 -left-32 size-[34rem] [--blob:var(--color-volt)]" />
-      <span aria-hidden className="mesh-blob top-0 -right-40 size-[40rem] [--blob:var(--color-violet-500)] [animation-delay:-6s]" />
-      <span aria-hidden className="mesh-blob -bottom-48 left-1/4 size-[30rem] [--blob:var(--color-orange-500)] [animation-delay:-12s]" />
+      <span aria-hidden className="mesh-blob -top-40 -left-32 size-[34rem] [--blob:var(--color-gold)] opacity-45" />
+      <span aria-hidden className="mesh-blob top-0 -right-40 size-[40rem] [--blob:var(--color-moss)] [animation-delay:-6s]" />
+      <span aria-hidden className="mesh-blob -bottom-48 left-1/4 size-[30rem] [--blob:var(--color-sage)] opacity-35 [animation-delay:-12s]" />
       {children}
     </div>
   )
@@ -62,7 +62,7 @@ export function Marquee({ items, className }: { items: string[]; className?: str
       {items.map((item, i) => (
         <li key={i} className="flex items-center gap-6 pr-6">
           {item}
-          <span className="size-2 rounded-full bg-volt" />
+          <span className="size-2 rounded-full bg-gold" />
         </li>
       ))}
     </ul>

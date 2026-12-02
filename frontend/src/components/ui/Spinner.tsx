@@ -11,7 +11,7 @@ export function Spinner({ className }: { className?: string }) {
 
 export function PageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-16 text-slate-500" role="status">
+    <div className="flex items-center justify-center gap-3 py-16 text-stone-500" role="status">
       <Spinner />
       <span className="text-sm">{label}</span>
     </div>

@@ -57,13 +57,13 @@ export function ServicesPage() {
         <h1 className="max-w-4xl text-[2.75rem] leading-[0.95] font-semibold tracking-[-0.045em] sm:text-7xl lg:text-8xl">
           <SplitText text="Home services," />
           <br />
-          <SplitText text="booked in a minute." offset={2} className="font-serif font-normal tracking-[-0.02em] text-volt italic" />
+          <SplitText text="booked in a minute." offset={2} className="font-serif font-normal tracking-[-0.02em] text-gold italic" />
         </h1>
         <p className="mt-6 max-w-lg animate-rise text-base text-white/70 [animation-delay:450ms] sm:text-lg">
           Vetted professionals for cleaning, repairs and more. Pick a time that suits you and we handle the rest.
         </p>
 
-        <div className="mt-8 flex max-w-xl animate-rise items-center gap-2 rounded-full bg-white/10 p-1.5 pl-5 ring-1 ring-white/15 backdrop-blur-md transition-shadow duration-300 [animation-delay:550ms] focus-within:ring-volt">
+        <div className="mt-8 flex max-w-xl animate-rise items-center gap-2 rounded-full bg-white/10 p-1.5 pl-5 ring-1 ring-white/15 backdrop-blur-md transition-shadow duration-300 [animation-delay:550ms] focus-within:ring-gold">
           <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-white/60" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -80,7 +80,7 @@ export function ServicesPage() {
             className="min-w-0 flex-1 bg-transparent py-2 text-base text-white placeholder:text-white/50 focus:outline-none"
           />
           {categories.data && (
-            <span className="hidden shrink-0 rounded-full bg-volt px-4 py-2 text-sm font-semibold text-ink sm:inline">
+            <span className="hidden shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink sm:inline">
               {categories.data.length} categories
             </span>
           )}
@@ -101,7 +101,7 @@ export function ServicesPage() {
               aria-pressed={filters.category === c}
               className={clsx(
                 'shrink-0 rounded-full px-4 py-2 text-sm font-medium ring-1 ring-inset transition-[background-color,color,box-shadow] duration-300 ease-(--ease-out-expo)',
-                filters.category === c ? 'bg-ink text-white ring-ink' : 'bg-white text-slate-700 ring-slate-200 hover:ring-ink',
+                filters.category === c ? 'bg-ink text-white ring-ink' : 'bg-white text-stone-700 ring-stone-200 hover:ring-ink',
               )}
             >
               {c || 'All'}

@@ -1,11 +1,11 @@
 // Each category gets a stable colourway so cards read at a glance without stock photos.
 const ARTS = [
-  'from-volt to-lime-300 text-ink',
-  'from-orange-400 to-rose-500 text-white',
-  'from-violet-500 to-indigo-700 text-white',
-  'from-sky-300 to-cyan-500 text-ink',
-  'from-emerald-400 to-teal-700 text-white',
-  'from-amber-200 to-orange-300 text-ink',
+  'from-sage to-moss text-cream',
+  'from-sand to-[#d2bd93] text-ink',
+  'from-gold to-[#d99a2b] text-ink',
+  'from-moss to-ink text-gold',
+  'from-[#b9cdb5] to-sage text-ink',
+  'from-clay to-[#9c5c37] text-cream',
 ]
 
 export function categoryArt(category: string) {

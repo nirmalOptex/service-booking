@@ -75,22 +75,22 @@ export function AdminUsersPage() {
                 cell: (u) => (
                   <span className="flex items-center gap-3">
                     <Avatar name={u.full_name} />
-                    <span className="font-medium text-slate-900">{u.full_name}</span>
+                    <span className="font-medium text-ink">{u.full_name}</span>
                   </span>
                 ),
               },
-              { header: 'Email', cell: (u) => <span className="text-slate-500">{u.email}</span> },
+              { header: 'Email', cell: (u) => <span className="text-stone-500">{u.email}</span> },
               {
                 header: 'Role',
                 cell: (u) =>
                   u.role === 'ADMIN' ? (
-                    <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-volt">Admin</span>
+                    <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-gold">Admin</span>
                   ) : (
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Customer</span>
+                    <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600">Customer</span>
                   ),
               },
               { header: 'Status', cell: (u) => <ActiveBadge active={u.is_active} /> },
-              { header: 'Joined', cell: (u) => <span className="text-slate-500">{formatDate(u.created_at)}</span> },
+              { header: 'Joined', cell: (u) => <span className="text-stone-500">{formatDate(u.created_at)}</span> },
             ]}
           />
           <Pagination page={query.data.page} pages={query.data.pages} total={query.data.total} onChange={setPage} />

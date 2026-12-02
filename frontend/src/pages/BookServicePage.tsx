@@ -68,16 +68,16 @@ export function BookServicePage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link to={`/services/${id}`} className="text-sm text-slate-500 hover:text-slate-700">
+      <Link to={`/services/${id}`} className="text-sm text-stone-500 hover:text-stone-700">
         ← Back to service
       </Link>
       <PageHeader title="Book a service" />
       <div className="grid gap-6 md:grid-cols-3">
         <Card className="h-fit p-5 md:order-2">
-          <p className="text-xs uppercase tracking-wide text-slate-500">{service.data.category}</p>
-          <p className="mt-1 font-semibold text-slate-900">{service.data.name}</p>
+          <p className="text-xs uppercase tracking-wide text-stone-500">{service.data.category}</p>
+          <p className="mt-1 font-semibold text-ink">{service.data.name}</p>
           <p className="mt-3 text-2xl font-semibold">{formatPrice(service.data.price)}</p>
-          <p className="text-sm text-slate-500">{formatDuration(service.data.duration_minutes)}</p>
+          <p className="text-sm text-stone-500">{formatDuration(service.data.duration_minutes)}</p>
         </Card>
 
         <Card className="p-6 md:col-span-2">

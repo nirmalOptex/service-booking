@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 
-const TONES = ['bg-volt text-ink', 'bg-ink text-volt', 'bg-violet-500 text-white', 'bg-orange-400 text-ink', 'bg-sky-300 text-ink', 'bg-emerald-500 text-white']
+const TONES = ['bg-gold text-ink', 'bg-ink text-gold', 'bg-sage text-ink', 'bg-moss text-cream', 'bg-sand text-ink', 'bg-clay text-cream']
 
 /** Initials in a colour picked from the name, so the same person always looks the same. */
 export function Avatar({ name, className }: { name: string; className?: string }) {

@@ -3,10 +3,10 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 
 const controlClass = (error?: string) =>
   clsx(
-    'block w-full rounded-xl border bg-white px-3.5 py-2.5 text-base shadow-xs placeholder:text-slate-400 sm:text-sm',
+    'block w-full rounded-xl border bg-white px-3.5 py-2.5 text-base shadow-xs placeholder:text-stone-400 sm:text-sm',
     'transition-[border-color,box-shadow] duration-150',
-    'focus:outline-none focus:ring-2 disabled:bg-slate-100',
-    error ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:border-ink focus:ring-volt/60',
+    'focus:outline-none focus:ring-2 disabled:bg-stone-100',
+    error ? 'border-red-400 focus:ring-red-200' : 'border-stone-300 focus:border-ink focus:ring-gold/60',
   )
 
 interface FieldWrapperProps {
@@ -22,7 +22,7 @@ function FieldWrapper({ id, label, error, hint, children, className }: FieldWrap
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-700">
+        <label htmlFor={id} className="mb-1 block text-sm font-medium text-stone-700">
           {label}
         </label>
       )}
@@ -32,7 +32,7 @@ function FieldWrapper({ id, label, error, hint, children, className }: FieldWrap
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>
+        hint && <p className="mt-1 text-xs text-stone-500">{hint}</p>
       )}
     </div>
   )

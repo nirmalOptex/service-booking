@@ -19,7 +19,7 @@ export function AdminHero({ title, accent, description, stats, actions }: { titl
             {accent && (
               <>
                 {' '}
-                <SplitText text={accent} offset={titleWords} className="font-serif font-normal tracking-[-0.02em] text-volt italic" />
+                <SplitText text={accent} offset={titleWords} className="font-serif font-normal tracking-[-0.02em] text-gold italic" />
               </>
             )}
           </h1>
