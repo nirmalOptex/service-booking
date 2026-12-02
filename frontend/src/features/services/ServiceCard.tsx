@@ -17,7 +17,7 @@ export function ServiceCard({ service, style }: { service: Service; style?: CSSP
       <div className={`relative h-40 overflow-hidden rounded-[1.25rem] bg-gradient-to-br ${categoryArt(service.category)}`}>
         <span
           aria-hidden
-          className="absolute right-4 -bottom-12 font-serif text-[10rem] leading-none italic opacity-90 transition-transform duration-700 ease-(--ease-out-expo) group-hover:-transtone-y-2 group-hover:-rotate-6"
+          className="absolute right-4 -bottom-12 font-serif text-[10rem] leading-none italic opacity-90 transition-transform duration-700 ease-(--ease-out-expo) group-hover:-translate-y-2 group-hover:-rotate-6"
         >
           {service.category.charAt(0)}
         </span>

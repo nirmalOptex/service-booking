@@ -33,7 +33,7 @@ export function Table<T>({ columns, rows, rowKey, onRowClick }: Props<T>) {
               key={rowKey(row)}
               style={{ '--i': i } as CSSProperties}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={clsx('group/row transition-transform duration-300 ease-(--ease-out-expo) hover:-transtone-y-0.5', onRowClick && 'cursor-pointer')}
+              className={clsx('group/row transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5', onRowClick && 'cursor-pointer')}
             >
               {columns.map((c) => (
                 <td key={c.header} className={clsx('border-y border-stone-200/70 bg-white px-5 py-4 whitespace-nowrap text-stone-700 transition-[background-color,border-color] duration-300 first:rounded-l-2xl first:border-l last:rounded-r-2xl last:border-r group-hover/row:border-ink/30', c.className)}>

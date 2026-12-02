@@ -18,7 +18,7 @@ export function ServiceDetailPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <Link to="/services" className="group inline-flex items-center gap-1 text-sm text-stone-500 transition-colors hover:text-ink">
-        <span className="transition-transform duration-300 ease-(--ease-out-expo) group-hover:-transtone-x-1">←</span> All services
+        <span className="transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-x-1">←</span> All services
       </Link>
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <div className={`relative min-h-64 overflow-hidden rounded-[2rem] bg-gradient-to-br lg:min-h-[28rem] ${categoryArt(service.category)}`}>

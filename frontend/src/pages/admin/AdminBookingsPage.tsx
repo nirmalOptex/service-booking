@@ -144,7 +144,7 @@ export function AdminBookingsPage() {
                     className="inline-flex items-center gap-1.5 rounded-full bg-ink py-1.5 pr-2 pl-3.5 text-xs font-medium text-white transition-colors duration-300 group-hover/row:bg-gold group-hover/row:text-ink"
                   >
                     Manage
-                    <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-300 ease-(--ease-out-expo) group-hover/row:transtone-x-0.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+                    <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-300 ease-(--ease-out-expo) group-hover/row:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
                       <path d="M3 8h10M9 4l4 4-4 4" />
                     </svg>
                   </button>
