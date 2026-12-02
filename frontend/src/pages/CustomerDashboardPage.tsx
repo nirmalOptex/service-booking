@@ -2,7 +2,7 @@ import { useQueries } from '@tanstack/react-query'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { bookingsApi, servicesApi } from '@/api/endpoints'
-import { Button, EmptyState, ErrorState, ListSkeleton, PageHeader, Skeleton, StatCard } from '@/components/ui'
+import { Button, CountUp, EmptyState, ErrorState, ListSkeleton, Skeleton, SplitText, StatCard } from '@/components/ui'
 import { useAuth } from '@/features/auth/AuthContext'
 import { BookingCard } from '@/features/bookings/BookingCard'
 import { ServiceCard } from '@/features/services/ServiceCard'
@@ -28,21 +28,24 @@ export function CustomerDashboardPage() {
 
   return (
     <>
-      <PageHeader
-        title={`Hi, ${user?.full_name.split(' ')[0]}`}
-        description="Here’s what’s happening with your bookings."
-        actions={
-          <Link to="/services">
-            <Button>Book a service</Button>
-          </Link>
-        }
-      />
+      <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-5xl leading-[0.95] font-semibold tracking-[-0.045em] text-slate-900 sm:text-7xl">
+            <SplitText text="Hi," />{' '}
+            <SplitText text={user?.full_name.split(' ')[0] ?? ''} offset={1} className="font-serif font-normal tracking-[-0.02em] italic" />
+          </h1>
+          <p className="mt-3 animate-rise text-slate-500 [animation-delay:300ms]">Here’s what’s happening with your bookings.</p>
+        </div>
+        <Link to="/services" className="animate-rise [animation-delay:350ms]">
+          <Button>Book a service</Button>
+        </Link>
+      </div>
 
       {loading ? (
         <div className="space-y-8">
           <div className="grid gap-4 sm:grid-cols-3">
             {[0, 1, 2].map((i) => (
-              <Skeleton key={i} className="h-28 rounded-2xl" />
+              <Skeleton key={i} className="h-36 rounded-3xl" />
             ))}
           </div>
           <ListSkeleton rows={2} />
@@ -52,14 +55,14 @@ export function CustomerDashboardPage() {
       ) : (
         <>
           <div className="stagger grid gap-4 sm:grid-cols-3">
-            <StatCard style={{ '--i': 0 } as CSSProperties} label="Confirmed" value={upcoming.data?.total ?? 0} hint="Scheduled with a professional" />
-            <StatCard style={{ '--i': 1 } as CSSProperties} label="Awaiting confirmation" value={pending.data?.total ?? 0} />
-            <StatCard style={{ '--i': 2 } as CSSProperties} label="Completed" value={completed.data?.total ?? 0} />
+            <StatCard tone="ink" style={{ '--i': 0 } as CSSProperties} label="Confirmed" value={<CountUp value={upcoming.data?.total ?? 0} />} hint="Scheduled with a professional" />
+            <StatCard tone="volt" style={{ '--i': 1 } as CSSProperties} label="Awaiting confirmation" value={<CountUp value={pending.data?.total ?? 0} />} />
+            <StatCard style={{ '--i': 2 } as CSSProperties} label="Completed" value={<CountUp value={completed.data?.total ?? 0} />} />
           </div>
 
-          <section className="mt-8">
+          <section className="mt-12">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">Upcoming</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Upcoming</h2>
               <Link to="/bookings" className="text-sm font-medium text-brand-600 hover:underline">
                 View all
               </Link>
@@ -78,8 +81,8 @@ export function CustomerDashboardPage() {
       )}
 
       {!!featured.data?.items.length && (
-        <section className="mt-8">
-          <h2 className="mb-3 text-lg font-semibold text-slate-900">New services</h2>
+        <section className="mt-12">
+          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-slate-900">New services</h2>
           <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featured.data.items.map((s, i) => (
               <ServiceCard key={s.id} service={s} style={{ '--i': i + 5 } as CSSProperties} />

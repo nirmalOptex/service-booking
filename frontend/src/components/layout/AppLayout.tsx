@@ -52,23 +52,25 @@ export function AppLayout() {
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
     clsx(
-      'rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150',
-      isActive ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+      'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ease-(--ease-out-expo)',
+      isActive ? 'bg-ink text-white' : 'text-slate-600 hover:bg-ink/5 hover:text-ink',
     )
 
   return (
     <div className="flex min-h-screen flex-col">
       <header
         className={clsx(
-          'sticky top-0 z-30 border-b bg-white/80 backdrop-blur-md transition-[border-color,box-shadow] duration-300',
+          'sticky top-0 z-30 border-b bg-paper/80 backdrop-blur-md transition-[border-color,box-shadow] duration-300',
           scrolled ? 'border-slate-200 shadow-[0_6px_24px_-16px_rgb(15_23_42/0.25)]' : 'border-transparent',
         )}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <Link to="/" className="group flex items-center gap-2 font-semibold tracking-tight text-slate-900">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white transition-transform duration-300 ease-(--ease-out-expo) group-hover:-rotate-6 group-hover:scale-105">S</span>
-            ServiceHub
-            {user?.role === 'ADMIN' && <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">Admin</span>}
+            <span className="relative flex size-9 items-center justify-center rounded-full bg-ink font-serif text-xl text-volt italic transition-transform duration-500 ease-(--ease-out-expo) group-hover:rotate-[-14deg]">
+              S
+            </span>
+            <span className="font-display text-lg tracking-[-0.03em]">ServiceHub</span>
+            {user?.role === 'ADMIN' && <span className="rounded-full bg-volt px-2 py-0.5 text-[10px] font-semibold text-ink uppercase">Admin</span>}
           </Link>
 
           <nav className="hidden flex-1 items-center gap-1 md:flex">
@@ -138,7 +140,7 @@ export function AppLayout() {
                 </NavLink>
               ))}
               {user ? (
-                <button onClick={handleLogout} className="rounded-md px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
+                <button onClick={handleLogout} className="rounded-full px-4 py-2 text-left text-sm font-medium text-slate-600 hover:bg-ink/5">
                   Sign out ({user.email})
                 </button>
               ) : (

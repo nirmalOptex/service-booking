@@ -10,13 +10,13 @@ interface Props {
 
 export function PageHeader({ title, description, actions, size = 'default' }: Props) {
   return (
-    <div className={`flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between ${size === 'display' ? 'mb-10' : 'mb-8'}`}>
+    <div className={`flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10`}>
       <div>
         <h1
           className={
             size === 'display'
               ? 'max-w-3xl text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-slate-900 sm:text-5xl lg:text-6xl'
-              : 'text-2xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-3xl'
+              : 'text-4xl leading-none font-semibold tracking-[-0.04em] text-slate-900 sm:text-5xl'
           }
         >
           {title}

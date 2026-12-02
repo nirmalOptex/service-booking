@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { adminApi } from '@/api/endpoints'
 import { BOOKING_STATUSES } from '@/api/types'
-import { Card, EmptyState, ErrorState, ListSkeleton, PageHeader, Skeleton, StatCard, StatusBadge, Table } from '@/components/ui'
+import { Card, CountUp, EmptyState, ErrorState, ListSkeleton, PageHeader, Skeleton, StatCard, StatusBadge, Table } from '@/components/ui'
 import { formatDateTime, formatPrice, STATUS_LABELS } from '@/lib/format'
 
 export function AdminDashboardPage() {
@@ -28,24 +28,24 @@ export function AdminDashboardPage() {
     <>
       <PageHeader title="Admin dashboard" description="Overview of bookings and services." />
       <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard style={{ '--i': 0 } as CSSProperties} label="Total bookings" value={s.total} />
-        <StatCard style={{ '--i': 1 } as CSSProperties} label="Upcoming" value={s.upcoming} hint="Pending, confirmed or in progress" />
-        <StatCard style={{ '--i': 2 } as CSSProperties} label="Revenue (completed)" value={formatPrice(s.revenue_completed)} />
+        <StatCard tone="ink" style={{ '--i': 0 } as CSSProperties} label="Total bookings" value={<CountUp value={s.total} />} />
+        <StatCard tone="volt" style={{ '--i': 1 } as CSSProperties} label="Upcoming" value={<CountUp value={s.upcoming} />} hint="Pending, confirmed or in progress" />
+        <StatCard style={{ '--i': 2 } as CSSProperties} label="Revenue (completed)" value={<CountUp value={Number(s.revenue_completed)} format={formatPrice} />} />
         <StatCard style={{ '--i': 3 } as CSSProperties} label="Customers / active services" value={`${s.total_customers} / ${s.active_services}`} />
       </div>
 
       <Card className="mt-6 p-5">
-        <h2 className="mb-4 text-sm font-semibold text-slate-900">Bookings by status</h2>
+        <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900">Bookings by status</h2>
         <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-5">
           {BOOKING_STATUSES.map((status, i) => (
             <Link
               key={status}
               style={{ '--i': i + 4 } as CSSProperties}
               to={`/admin/bookings?status=${status}`}
-              className="lift rounded-xl border border-slate-200 p-3 hover:bg-brand-50/60"
+              className="lift rounded-2xl border border-slate-200 p-4 hover:border-ink"
             >
               <StatusBadge status={status} />
-              <p className="mt-2 text-xl font-semibold text-slate-900">{s.by_status[status]}</p>
+              <p className="mt-3 font-display text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">{s.by_status[status]}</p>
               <span className="sr-only">{STATUS_LABELS[status]} bookings</span>
             </Link>
           ))}
@@ -54,7 +54,7 @@ export function AdminDashboardPage() {
 
       <section className="mt-6">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">Recent bookings</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Recent bookings</h2>
           <Link to="/admin/bookings" className="text-sm font-medium text-brand-600 hover:underline">
             Manage bookings
           </Link>

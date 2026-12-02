@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/inter'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
