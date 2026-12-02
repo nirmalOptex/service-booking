@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { adminApi } from '@/api/endpoints'
 import { BOOKING_STATUSES } from '@/api/types'
-import { Card, EmptyState, ErrorState, PageHeader, PageLoader, StatCard, StatusBadge, Table } from '@/components/ui'
+import { Card, EmptyState, ErrorState, ListSkeleton, PageHeader, Skeleton, StatCard, StatusBadge, Table } from '@/components/ui'
 import { formatDateTime, formatPrice, STATUS_LABELS } from '@/lib/format'
 
 export function AdminDashboardPage() {
@@ -12,28 +13,36 @@ export function AdminDashboardPage() {
     queryFn: () => adminApi.bookings({ sort: '-created_at', size: 5 }),
   })
 
-  if (stats.isPending) return <PageLoader />
+  if (stats.isPending)
+    return (
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-28 rounded-2xl" />
+        ))}
+      </div>
+    )
   if (stats.isError) return <ErrorState error={stats.error} onRetry={() => stats.refetch()} />
   const s = stats.data
 
   return (
     <>
       <PageHeader title="Admin dashboard" description="Overview of bookings and services." />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total bookings" value={s.total} />
-        <StatCard label="Upcoming" value={s.upcoming} hint="Pending, confirmed or in progress" />
-        <StatCard label="Revenue (completed)" value={formatPrice(s.revenue_completed)} />
-        <StatCard label="Customers / active services" value={`${s.total_customers} / ${s.active_services}`} />
+      <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard style={{ '--i': 0 } as CSSProperties} label="Total bookings" value={s.total} />
+        <StatCard style={{ '--i': 1 } as CSSProperties} label="Upcoming" value={s.upcoming} hint="Pending, confirmed or in progress" />
+        <StatCard style={{ '--i': 2 } as CSSProperties} label="Revenue (completed)" value={formatPrice(s.revenue_completed)} />
+        <StatCard style={{ '--i': 3 } as CSSProperties} label="Customers / active services" value={`${s.total_customers} / ${s.active_services}`} />
       </div>
 
       <Card className="mt-6 p-5">
         <h2 className="mb-4 text-sm font-semibold text-slate-900">Bookings by status</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {BOOKING_STATUSES.map((status) => (
+        <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {BOOKING_STATUSES.map((status, i) => (
             <Link
               key={status}
+              style={{ '--i': i + 4 } as CSSProperties}
               to={`/admin/bookings?status=${status}`}
-              className="rounded-lg border border-slate-200 p-3 hover:border-brand-500 hover:bg-brand-50"
+              className="lift rounded-xl border border-slate-200 p-3 hover:bg-brand-50/60"
             >
               <StatusBadge status={status} />
               <p className="mt-2 text-xl font-semibold text-slate-900">{s.by_status[status]}</p>
@@ -51,7 +60,7 @@ export function AdminDashboardPage() {
           </Link>
         </div>
         {recent.isPending ? (
-          <PageLoader />
+          <ListSkeleton rows={3} />
         ) : recent.isError ? (
           <ErrorState error={recent.error} onRetry={() => recent.refetch()} />
         ) : recent.data.items.length === 0 ? (

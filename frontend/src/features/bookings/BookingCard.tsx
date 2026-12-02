@@ -1,10 +1,11 @@
+import type { CSSProperties } from 'react'
 import type { Booking } from '@/api/types'
 import { Button, Card, StatusBadge } from '@/components/ui'
 import { formatDateTime, formatDuration, formatPrice } from '@/lib/format'
 
-export function BookingCard({ booking, onCancel }: { booking: Booking; onCancel?: (b: Booking) => void }) {
+export function BookingCard({ booking, onCancel, style }: { booking: Booking; onCancel?: (b: Booking) => void; style?: CSSProperties }) {
   return (
-    <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+    <Card className="lift flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between" style={style}>
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-semibold text-slate-900">{booking.service.name}</h3>

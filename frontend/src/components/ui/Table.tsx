@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 export interface Column<T> {
   header: string
@@ -16,7 +16,7 @@ interface Props<T> {
 
 export function Table<T>({ columns, rows, rowKey, onRowClick }: Props<T>) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+    <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-xs">
       <table className="min-w-full divide-y divide-slate-200 text-sm">
         <thead className="bg-slate-50">
           <tr>
@@ -27,12 +27,13 @@ export function Table<T>({ columns, rows, rowKey, onRowClick }: Props<T>) {
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
-          {rows.map((row) => (
+        <tbody className="stagger divide-y divide-slate-100">
+          {rows.map((row, i) => (
             <tr
               key={rowKey(row)}
+              style={{ '--i': i } as CSSProperties}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={clsx(onRowClick && 'cursor-pointer hover:bg-slate-50')}
+              className={clsx('transition-colors duration-150', onRowClick && 'cursor-pointer hover:bg-slate-50')}
             >
               {columns.map((c) => (
                 <td key={c.header} className={clsx('whitespace-nowrap px-4 py-3 text-slate-700', c.className)}>

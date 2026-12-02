@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from './Button'
 
 interface ModalProps {
@@ -13,6 +13,12 @@ interface ModalProps {
 /** Accessible modal built on the native <dialog> element (focus trap + Esc for free). */
 export function Modal({ open, title, onClose, children, footer, size = 'md' }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null)
+  // Keep the last open content on screen while the close transition plays, so the
+  // panel fades out with its content instead of collapsing to an empty box first.
+  const [snapshot, setSnapshot] = useState({ title, children, footer })
+  if (open && (snapshot.children !== children || snapshot.title !== title || snapshot.footer !== footer)) {
+    setSnapshot({ title, children, footer })
+  }
 
   useEffect(() => {
     const dialog = ref.current
@@ -26,20 +32,20 @@ export function Modal({ open, title, onClose, children, footer, size = 'md' }: M
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className={`m-auto w-[calc(100%-2rem)] ${size === 'lg' ? 'max-w-2xl' : 'max-w-lg'} rounded-xl p-0 shadow-xl backdrop:bg-slate-900/40`}
+      className={`dialog m-auto w-[calc(100%-2rem)] ${size === 'lg' ? 'max-w-2xl' : 'max-w-lg'} rounded-2xl p-0 shadow-2xl ring-1 ring-slate-900/5`}
     >
-      {open && (
+      {(open || snapshot.children) && (
         <div className="flex max-h-[85vh] flex-col">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-            <button onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Close">
+            <h2 className="text-base font-semibold tracking-tight text-slate-900">{snapshot.title}</h2>
+            <button onClick={onClose} className="rounded-md p-1 text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-600" aria-label="Close">
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
           </div>
-          <div className="overflow-y-auto px-5 py-4">{children}</div>
-          {footer && <div className="flex justify-end gap-2 border-t border-slate-200 px-5 py-3">{footer}</div>}
+          <div className="overflow-y-auto px-5 py-4">{snapshot.children}</div>
+          {snapshot.footer && <div className="flex justify-end gap-2 border-t border-slate-200 px-5 py-3">{snapshot.footer}</div>}
         </div>
       )}
     </dialog>

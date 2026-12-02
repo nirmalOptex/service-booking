@@ -1,14 +1,149 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --color-brand-50: #eef5ff;
   --color-brand-100: #d9e8ff;
   --color-brand-500: #3b74f6;
   --color-brand-600: #2559e0;
   --color-brand-700: #1d46b5;
+
+  /* Motion tokens: one curve, three durations. Expo-out settles softly instead of stopping. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 520ms;
+
+  --animate-page-in: page-in var(--duration-slow) var(--ease-out-expo) backwards;
+  --animate-rise: rise var(--duration-slow) var(--ease-out-expo) backwards;
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-out-expo) both;
+  --animate-toast-in: toast-in var(--duration-base) var(--ease-out-expo) both;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
+  font-feature-settings: 'cv11', 'ss01'; /* Inter: open digits, single-storey a off */
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  @apply bg-brand-100 text-brand-700;
+}
+
+@layer components {
+  /* Children rise in sequence; set --i on each child (capped so long lists don't drag). */
+  .stagger > * {
+    animation: var(--animate-rise);
+    animation-delay: calc(min(var(--i, 0), 8) * 45ms);
+  }
+
+  /* Interactive surface: lift on hover, settle on press. */
+  .lift {
+    transition:
+      transform var(--duration-base) var(--ease-out-expo),
+      box-shadow var(--duration-base) var(--ease-out-expo),
+      border-color var(--duration-base) var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -12px rgb(15 23 42 / 0.18), 0 2px 6px rgb(15 23 42 / 0.05);
+      border-color: var(--color-slate-300);
+    }
+  }
+  .lift:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+
+  /* Skeleton block. Fades in only after 300ms so fast loads never flash a placeholder. */
+  .skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 37%, var(--color-slate-100) 63%);
+    background-size: 400% 100%;
+    animation:
+      fade-in var(--duration-base) var(--ease-out-expo) 300ms both,
+      shimmer 1.6s linear infinite;
+  }
+
+  /* Native <dialog>: animated open AND close via @starting-style + allow-discrete. */
+  .dialog {
+    will-change: opacity, transform;
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      transform var(--duration-base) var(--ease-out-expo),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+  .dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+  /* Backdrop fades colour only: animating backdrop-filter repaints the whole page every frame. */
+  .dialog::backdrop {
+    background: rgb(15 23 42 / 0);
+    transition:
+      background var(--duration-base) var(--ease-out-expo),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+  .dialog[open]::backdrop {
+    background: rgb(15 23 42 / 0.45);
+  }
+  @starting-style {
+    .dialog[open]::backdrop {
+      background: rgb(15 23 42 / 0);
+    }
+  }
+}
+
+/* Respect the OS setting: keep state changes, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }

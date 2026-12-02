@@ -1,8 +1,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router'
 import { servicesApi } from '@/api/endpoints'
-import { Button, EmptyState, ErrorState, Input, PageHeader, PageLoader, Pagination, Select } from '@/components/ui'
+import { Button, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Pagination, Select } from '@/components/ui'
 import { ServiceCard } from '@/features/services/ServiceCard'
 import { useDebouncedValue } from '@/lib/useDebounce'
 
@@ -52,9 +52,9 @@ export function ServicesPage() {
 
   return (
     <>
-      <PageHeader title="Browse services" description="Book trusted professionals for your home." />
+      <PageHeader size="display" title="Home services, booked in a minute." description="Vetted professionals for cleaning, repairs and more. Pick a time that suits you and we handle the rest." />
 
-      <div className="mb-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-8 grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
         <Input
           label="Search"
           placeholder="e.g. cleaning"
@@ -84,7 +84,7 @@ export function ServicesPage() {
       </div>
 
       {services.isPending ? (
-        <PageLoader label="Loading services…" />
+        <CardGridSkeleton />
       ) : services.isError ? (
         <ErrorState error={services.error} onRetry={() => services.refetch()} />
       ) : services.data.items.length === 0 ? (
@@ -107,9 +107,12 @@ export function ServicesPage() {
         />
       ) : (
         <>
-          <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${services.isFetching ? 'opacity-60' : ''}`}>
-            {services.data.items.map((s) => (
-              <ServiceCard key={s.id} service={s} />
+          <div
+            key={`${services.data.page}-${filters.q}-${filters.category}-${filters.sort}`}
+            className={`stagger grid gap-4 transition-opacity duration-300 sm:grid-cols-2 lg:grid-cols-3 ${services.isFetching ? 'opacity-60' : ''}`}
+          >
+            {services.data.items.map((s, i) => (
+              <ServiceCard key={s.id} service={s} style={{ '--i': i } as CSSProperties} />
             ))}
           </div>
           <Pagination

@@ -22,12 +22,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4" aria-live="polite">
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
         {toasts.map((t) => (
           <div
             key={t.id}
             className={clsx(
-              'pointer-events-auto rounded-lg px-4 py-2.5 text-sm font-medium text-white shadow-lg',
+              'pointer-events-auto animate-toast-in rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-slate-900/20',
               t.tone === 'success' ? 'bg-slate-900' : 'bg-red-600',
             )}
           >
