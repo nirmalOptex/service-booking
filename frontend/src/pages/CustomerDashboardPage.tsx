@@ -1,0 +1,84 @@
+import { useQueries } from '@tanstack/react-query'
+import { Link } from 'react-router'
+import { bookingsApi, servicesApi } from '@/api/endpoints'
+import { Button, EmptyState, ErrorState, PageHeader, PageLoader, StatCard } from '@/components/ui'
+import { useAuth } from '@/features/auth/AuthContext'
+import { BookingCard } from '@/features/bookings/BookingCard'
+import { ServiceCard } from '@/features/services/ServiceCard'
+
+export function CustomerDashboardPage() {
+  const { user } = useAuth()
+  const [upcoming, pending, completed, featured] = useQueries({
+    queries: [
+      // Soonest first; the backend returns only this customer's bookings.
+      { queryKey: ['my-bookings', 'upcoming'], queryFn: () => bookingsApi.mine({ status: 'CONFIRMED', sort: 'scheduled_at', size: 3 }) },
+      { queryKey: ['my-bookings', 'pending'], queryFn: () => bookingsApi.mine({ status: 'PENDING', sort: 'scheduled_at', size: 3 }) },
+      { queryKey: ['my-bookings', 'completed-count'], queryFn: () => bookingsApi.mine({ status: 'COMPLETED', size: 1 }) },
+      { queryKey: ['services', 'featured'], queryFn: () => servicesApi.list({ sort: '-created_at', size: 3 }) },
+    ],
+  })
+
+  const loading = upcoming.isPending || pending.isPending || completed.isPending
+  const error = upcoming.error || pending.error || completed.error
+  const nextBookings = [...(upcoming.data?.items ?? []), ...(pending.data?.items ?? [])]
+    .filter((b) => new Date(b.scheduled_at) > new Date())
+    .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at))
+    .slice(0, 3)
+
+  return (
+    <>
+      <PageHeader
+        title={`Hi, ${user?.full_name.split(' ')[0]} 👋`}
+        description="Here’s what’s happening with your bookings."
+        actions={
+          <Link to="/services">
+            <Button>Book a service</Button>
+          </Link>
+        }
+      />
+
+      {loading ? (
+        <PageLoader />
+      ) : error ? (
+        <ErrorState error={error} />
+      ) : (
+        <>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatCard label="Confirmed" value={upcoming.data?.total ?? 0} hint="Scheduled with a professional" />
+            <StatCard label="Awaiting confirmation" value={pending.data?.total ?? 0} />
+            <StatCard label="Completed" value={completed.data?.total ?? 0} />
+          </div>
+
+          <section className="mt-8">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-slate-900">Upcoming</h2>
+              <Link to="/bookings" className="text-sm font-medium text-brand-600 hover:underline">
+                View all
+              </Link>
+            </div>
+            {nextBookings.length ? (
+              <div className="space-y-3">
+                {nextBookings.map((b) => (
+                  <BookingCard key={b.id} booking={b} />
+                ))}
+              </div>
+            ) : (
+              <EmptyState title="No upcoming bookings" description="When you book a service it will show up here." />
+            )}
+          </section>
+        </>
+      )}
+
+      {!!featured.data?.items.length && (
+        <section className="mt-8">
+          <h2 className="mb-3 text-lg font-semibold text-slate-900">New services</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.data.items.map((s) => (
+              <ServiceCard key={s.id} service={s} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
