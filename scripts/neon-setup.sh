@@ -8,14 +8,19 @@ tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
 
 vercel env pull "$tmp" --environment production --yes >/dev/null
-set -a
-# shellcheck disable=SC1090
-. "$tmp"
-set +a
 
-# Migrations need a direct connection, not the pooler. The JWT secret is only needed so the
-# settings load; nothing is signed here.
-export DATABASE_URL="$DATABASE_URL_UNPOOLED" JWT_SECRET="$(openssl rand -hex 32)" DB_NULL_POOL=true
+# Read only the direct (non-pooler) URL; migrations need it. Sourcing the whole file would also
+# load "[SENSITIVE]" placeholders for the app's secret settings and break config parsing.
+db_url="$(sed -n 's/^DATABASE_URL_UNPOOLED=//p' "$tmp" | tr -d '"')"
+if [[ -z "$db_url" || "$db_url" == *SENSITIVE* ]]; then
+  echo "DATABASE_URL_UNPOOLED is missing or hidden in Vercel; cannot continue." >&2
+  exit 1
+fi
+
+# Start from a clean environment so local .env values cannot leak in. The JWT secret is only
+# needed so the settings load; nothing is signed here.
+unset ENVIRONMENT REFRESH_COOKIE_SECURE
+export DATABASE_URL="$db_url" JWT_SECRET="$(openssl rand -hex 32)" DB_NULL_POOL=true
 
 cd backend
 echo "Applying migrations..."
