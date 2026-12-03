@@ -2,10 +2,12 @@
 
 A full-stack service booking system. Customers browse services, book a time slot, and manage their bookings. Admins manage the service catalog and move bookings through their lifecycle.
 
+**Live demo:** https://service-booking-self.vercel.app (API docs: https://service-booking-self.vercel.app/api/docs). Sign in with the [demo credentials](#demo-credentials).
+
 **Stack:**
 - **Backend:** Python 3.12 · FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic v2 · PostgreSQL 17
 - **Frontend:** React 19 · TypeScript · Vite · Tailwind CSS v4 · TanStack Query · React Hook Form + Zod
-- **Infrastructure:** Docker Compose
+- **Infrastructure:** Docker Compose locally; Vercel (frontend + FastAPI as one project) and Neon Postgres in production
 
 | | |
 |---|---|
